@@ -14,11 +14,16 @@
 </head>
 
 <body style='margin: 0; overflow: hidden;'>
-    <a-scene vr-mode-ui="enabled: false" embedded
-        arjs='sourceType: webcam; sourceWidth:1280; sourceHeight:960; displayWidth: 1280; displayHeight: 960; debugUIEnabled: false;'>
+    <!-- a-scene is created in virtual world -->
+    <a-scene 
+        vr-mode-ui="enabled: false" 
+        embedded
+        arjs="sourceType: webcam; sourceWidth:640; sourceHeight:480; displayWidth:640; displayHeight:480; cameraType: rear; debugUIEnabled:false;">
 
-        <a-camera gps-camera rotation-reader></a-camera>
-
+        <!-- a-camera determines what the user sees. This case is using gps data to determine the users real-world geographical position (latitude and longitude) -->
+        <a-camera gps-camera rotation-reader fov="60"></a-camera>
+        
+        <!-- a-entity is placeholder objects -->
         <a-entity gltf-model="./assets/magnemite/scene.gltf" rotation="0 180 0" scale="0.15 0.15 0.15"
             gps-entity-place="longitude: 1.3469268; latitude: 103.9307838;" animation-mixer />
     </a-scene>
