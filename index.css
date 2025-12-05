@@ -1,0 +1,20 @@
+.controls {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 9999 !important; 
+    color: white;
+    display: flex;      
+    gap: 5px;          
+    align-items: center;
+}
+
+#select {
+    border-radius: 5px;
+    background: rgba(255, 18, 18, 0.85); /* red dropdown */
+    color: white;                         /* text color */
+    font-size: 16px;                      /* increase size */
+    padding: 6px 10px;                    /* increase clickable area */
+    border: none;                         /* optional: remove default border */
+    outline: none;           
+}

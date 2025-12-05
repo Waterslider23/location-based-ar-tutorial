@@ -1,0 +1,11 @@
+{
+  "liveServer.settings.port": 8080,
+  "liveServer.settings.root": "/",
+  "liveServer.settings.CustomBrowser": "chrome",
+  "liveServer.settings.https": {
+    "enable": true,
+    "cert": "C:/Users/bened/server.crt",
+    "key": "C:/Users/bened/server.key",
+    "passphrase": "12345"
+  }
+}

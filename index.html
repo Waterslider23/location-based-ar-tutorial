@@ -4,27 +4,46 @@
 <head>
     <meta charset='utf-8'>
     <meta http-equiv='X-UA-Compatible' content='IE=edge'>
-    <title>GeoAR.js demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no," />
+    <title>AR Test</title>
+    <link rel="stylesheet" href="index.css">
     <script src='https://aframe.io/releases/0.9.2/aframe.min.js'></script>
-    <script src="https://raw.githack.com/jeromeetienne/AR.js/master/aframe/build/aframe-ar.min.js"></script>
+    <script src="aframe-ar.js"></script>
     <script src="https://raw.githack.com/donmccurdy/aframe-extras/master/dist/aframe-extras.loaders.min.js"></script>
     <script>
         THREEx.ArToolkitContext.baseURL = 'https://raw.githack.com/jeromeetienne/ar.js/master/three.js/'
     </script>
 </head>
 
-<body style='margin: 0; overflow: hidden;'>
+<!-- <body style='margin: 0; overflow: hidden;'> -->
+<body>
+    <main>
+    <div class="controls">
+        <select id="select">
+            <option></option>
+        </select>
+    </div>
+    </main>
     <!-- a-scene is created in virtual world -->
+     <script src="components/video-component.js"></script>
     <a-scene 
         vr-mode-ui="enabled: false" 
-        embedded
-        arjs="sourceType: webcam; sourceWidth:640; sourceHeight:480; displayWidth:640; displayHeight:480; cameraType: rear; debugUIEnabled:false;">
+        embedded arjs=
+            "debugUIEnabled: false;
+            sourceWidth: 1920;
+            sourceHeight: 1080;">
 
-        <!-- a-camera determines what the user sees. This case is using gps data to determine the users real-world geographical position (latitude and longitude) -->
-        <a-camera gps-camera rotation-reader fov="60"></a-camera>
-        
-        <!-- a-entity is placeholder objects -->
-        <a-entity gltf-model="./assets/magnemite/scene.gltf" rotation="0 180 0" scale="0.15 0.15 0.15"
-            gps-entity-place="longitude: 1.3469268; latitude: 103.9307838;" animation-mixer />
+        <a-assets>
+            <video id="myVideo" src="./assests/sample-5s.mp4" loop="true" muted crossorigin></video>
+        </a-assets>
+
+        <a-marker preset="hiro" videoplayback="videoId: myVideo">
+            <a-plane id="videoPlane" material="shader: flat; src: #myVideo" width="3" height="2" position="0 0 0" rotation="-90 0 0"></a-plane>
+        </a-marker>
+        <a-marker preset="pattern" type="pattern" url='./assests/patterns/pattern-drawing1.patt'>
+            <a-entity geometry="primitive: box" material="color: red"></a-entity>
+        </a-marker> 
+        <a-entity camera></a-entity>
     </a-scene>
 </body>
+</html> 
